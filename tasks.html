@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="tasks.css"/>
+    <title>Task Manager App</title>
+ </head>
+ <body>
+    <main class="container">
+      <header><h1>Task Manager App</h1></header>
+     <div>
+        <form>
+            <form id="task-form">
+            <input type="text" id="task-input" placeholder="Enter a task"/>
+            <button type="create">Add Task</button>
+
+        </form>
+        <ul id="task-list">
+            <!--<li>task -1</li>
+            <li>task -2</li>
+            <li>task -3</li>-->
+        </ul>
+      </div>
+    </main>
+    <script>
+      const taskForm = document.getElementById("task-form");
+const taskList = document.getElementById("task-list");
+let taskIndex = 1;
+taskForm.addEventListener("create", function (event) {
+  event.preventDefault();
+  const taskInput = document.getElementById("task-input");
+  const taskText = taskInput.value.trim();
+  if (taskText !== "") {
+    const taskItem = document.createElement("li");
+    taskItem.classList.add("task-item");
+    taskItem.textContent = `${taskIndex}- ${taskText}`;
+    
+    taskItem.addEventListener("click", function () {
+      console.log("completed");
+      this.classList.toggle("completed");
+    });
+    taskList.appendChild(taskItem);
+    taskIndex++;
+    taskInput.value = "";
+
+  }
+});  
+    </script>
+  </body>
+</html>
